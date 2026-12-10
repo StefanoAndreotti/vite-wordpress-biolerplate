@@ -66,3 +66,8 @@ package-lock.json
 /sitemap.xml
 /sitemap.xml.gz
 wp-snapshot/
+
+# Skill di design di Claude Code (cartelle di lavoro)
+/.impeccable/
+/.taste-skill/
+/.hallmark/

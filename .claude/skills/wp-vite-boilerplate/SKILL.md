@@ -119,7 +119,31 @@ Back-office curato (come navigando): tab (Contenuto / Immagine / Bottoni / Aspet
 - Tracciamenti/integrazioni esterne da options page ACF e solo in produzione (`wp_get_environment_type()`).
 - Immagini con `get_image_size( $image, 'large' )` e `loading="lazy"` (non sulla hero).
 
-## 6. Verifica prima di consegnare
+## 6. Design: skill esterne (installate in `~/.claude/skills/`)
+Usale per **decidere e controllare l'aspetto**, mai per cambiare stack o struttura del tema.
+- **Impeccable** (`/impeccable`): direzione visiva e rifinitura. `init` → PRODUCT.md, `document` → DESIGN.md
+  (tienili in `docs/design/`), poi `shape`, `typeset`, `layout`, `colorize`, `animate`, `polish`, `audit`, `critique` sui blocchi.
+- **Taste Skill** (`/design-taste-frontend`): gusto "premium" per siti da zero senza design Figma. Prendi palette, coppie di
+  font, ritmo delle sezioni, regole di copy e il checklist finale; **non** copiare il suo kit (`assets/`, `starter.html`,
+  `system.css`) nel tema e non usare i suoi "deal" casuali al posto delle scelte concordate con l'utente.
+- **Hallmark** (`/hallmark audit <url|file>`): controllo finale della pagina renderizzata (sito su `*.test`), lista di
+  problemi senza modifiche. `/hallmark redesign` solo se l'utente lo chiede.
+
+Precedenze, in ordine: richieste dell'utente e design Figma/`docs/design/` del cliente > questa skill (stack, struttura,
+blocchi in 4 parti, accessibilità) > le skill di design. Quindi:
+- Il codice resta nel nostro stack: PHP + SCSS (BEM, token in `_variables.scss` e/o CSS custom properties in `:root`),
+  Bootstrap 5, Lenis/GSAP/Swiper. **Mai** Tailwind, React, HTML statico o file CSS/JS fuori da `assets/src`.
+- I token proposti (colori, font, scala tipografica, raggi, spazi) si traducono in `_variables.scss`/`_fonts.scss`;
+  font sempre self-hosted in `assets/src/fonts` (niente Google Fonts per la CSP).
+- Le regole delle skill sulle animazioni (es. "niente fade-in allo scroll") sono consigli: se l'utente vuole `data-reveal`
+  o il parallax, si fanno, con `prefers-reduced-motion`.
+- Foto segnaposto prese da Wikimedia/picsum: solo come stand-in dichiarati, elencati all'utente, da sostituire.
+- **Prima di eseguire i loro script chiedi all'utente**: il launcher di Impeccable scarica un binario da GitHub al primo
+  uso; Taste e Hallmark lanciano Chrome headless e scaricano foto; `imagegen` di Hallmark usa l'API a pagamento di
+  Together AI (mai senza ok esplicito). Non attivare i loro hook (`/impeccable hooks on`, `install-hook.mjs`) senza richiesta.
+- Le cartelle di lavoro che creano (`.impeccable/`, `.taste-skill/`, `.hallmark/`) vanno in `.gitignore` del progetto.
+
+## 7. Verifica prima di consegnare
 1. `bun run lint:js && bun run lint:css && bun run build`, `php -l` sui file PHP modificati (phpcs se disponibile).
 2. Coerenza: ogni layout ACF ha il suo `template/blocks/<nome>.php` e lo SCSS con `@use`; JSON ACF validi, chiavi uniche.
 3. Verifica visiva: con `VITE_DEV=true` serve `bun run dev` attivo (`bun run dev > /tmp/vite-dev.log 2>&1 &`);

@@ -213,6 +213,27 @@ Il repository include la skill `.claude/skills/wp-vite-boilerplate/SKILL.md` con
 (struttura del tema, blocchi del page builder, ACF, SCSS/JS, verifiche). In Claude Code si richiama con
 `/wp-vite-boilerplate <richiesta>`, ad esempio `/wp-vite-boilerplate crea il blocco "testo-immagine"`.
 
+La skill si appoggia a tre skill di design esterne, da installare una volta per computer in `~/.claude/skills/`
+(non sono incluse nel repository):
+
+| Skill | Repository | Cartella da copiare in `~/.claude/skills/` |
+|---|---|---|
+| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0) | `.claude/skills/impeccable` → `impeccable` |
+| Taste Skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) | `skills/taste-skill` → `design-taste-frontend` |
+| Hallmark | [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT) | `skills/hallmark` → `hallmark` |
+
+```bash
+cd "$(mktemp -d)"
+git clone --depth 1 https://github.com/pbakaus/impeccable.git
+git clone --depth 1 https://github.com/Leonxlnx/taste-skill.git
+git clone --depth 1 https://github.com/nutlope/hallmark.git
+cp -R impeccable/.claude/skills/impeccable ~/.claude/skills/impeccable
+cp -R taste-skill/skills/taste-skill ~/.claude/skills/design-taste-frontend
+cp -R hallmark/skills/hallmark ~/.claude/skills/hallmark
+```
+
+Le cartelle di lavoro che creano nei progetti sono già escluse in `.gitignore`.
+
 ---
 
 ## CI/CD
