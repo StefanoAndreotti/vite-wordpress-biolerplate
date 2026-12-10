@@ -128,6 +128,11 @@ Usale per **decidere e controllare l'aspetto**, mai per cambiare stack o struttu
   `system.css`) nel tema e non usare i suoi "deal" casuali al posto delle scelte concordate con l'utente.
 - **Hallmark** (`/hallmark audit <url|file>`): controllo finale della pagina renderizzata (sito su `*.test`), lista di
   problemi senza modifiche. `/hallmark redesign` solo se l'utente lo chiede.
+- **Jury** (`/jury <url>`): voto stile giuria Awwwards (Design, Usabilità, Creatività, Contenuti + aree tecniche) con
+  lista di correzioni, da un critico "cieco" che vede solo screenshot e misure. Non modifica il progetto (scrive in
+  `.jury/`, Playwright in `~/.cache/jury`). Va lanciato sul sito **compilato**: `bun run build` e `VITE_DEV` a `false`
+  in `wp-config.php` (chiedi prima di cambiarlo e rimettilo a `true` dopo). Utile soprattutto sui siti senza Figma.
+  `/awwwards` non è installato: se Jury lo propone per un redesign, ignora il suggerimento.
 
 Precedenze, in ordine: richieste dell'utente e design Figma/`docs/design/` del cliente > questa skill (stack, struttura,
 blocchi in 4 parti, accessibilità) > le skill di design. Quindi:
@@ -141,7 +146,7 @@ blocchi in 4 parti, accessibilità) > le skill di design. Quindi:
 - **Prima di eseguire i loro script chiedi all'utente**: il launcher di Impeccable scarica un binario da GitHub al primo
   uso; Taste e Hallmark lanciano Chrome headless e scaricano foto; `imagegen` di Hallmark usa l'API a pagamento di
   Together AI (mai senza ok esplicito). Non attivare i loro hook (`/impeccable hooks on`, `install-hook.mjs`) senza richiesta.
-- Le cartelle di lavoro che creano (`.impeccable/`, `.taste-skill/`, `.hallmark/`) vanno in `.gitignore` del progetto.
+- Le cartelle di lavoro che creano (`.impeccable/`, `.taste-skill/`, `.hallmark/`, `.jury/`) vanno in `.gitignore` del progetto.
 
 ## 7. Verifica prima di consegnare
 1. `bun run lint:js && bun run lint:css && bun run build`, `php -l` sui file PHP modificati (phpcs se disponibile).

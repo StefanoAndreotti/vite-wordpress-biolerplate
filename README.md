@@ -221,6 +221,7 @@ La skill si appoggia a tre skill di design esterne, da installare una volta per 
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0) | `.claude/skills/impeccable` → `impeccable` |
 | Taste Skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) | `skills/taste-skill` → `design-taste-frontend` |
 | Hallmark | [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT) | `skills/hallmark` → `hallmark` |
+| Jury | [juliobsz/skills](https://github.com/juliobsz/skills) (MIT) | `jury` → `jury` |
 
 ```bash
 cd "$(mktemp -d)"
@@ -230,6 +231,8 @@ git clone --depth 1 https://github.com/nutlope/hallmark.git
 cp -R impeccable/.claude/skills/impeccable ~/.claude/skills/impeccable
 cp -R taste-skill/skills/taste-skill ~/.claude/skills/design-taste-frontend
 cp -R hallmark/skills/hallmark ~/.claude/skills/hallmark
+git clone --depth 1 https://github.com/juliobsz/skills.git juliobsz-skills
+cp -R juliobsz-skills/jury ~/.claude/skills/jury
 ```
 
 Le cartelle di lavoro che creano nei progetti sono già escluse in `.gitignore`.
