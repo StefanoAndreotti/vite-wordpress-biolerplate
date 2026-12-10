@@ -207,6 +207,14 @@ add_filter( 'theme_csp_directives', function( array $directives ): array {
 
 ---
 
+## Claude Code
+
+Il repository include la skill `.claude/skills/wp-vite-boilerplate/SKILL.md` con le convenzioni del boilerplate
+(struttura del tema, blocchi del page builder, ACF, SCSS/JS, verifiche). In Claude Code si richiama con
+`/wp-vite-boilerplate <richiesta>`, ad esempio `/wp-vite-boilerplate crea il blocco "testo-immagine"`.
+
+---
+
 ## CI/CD
 
 La repository include una pipeline GitHub Actions (`.github/workflows/ci.yml`) che esegue automaticamente:
